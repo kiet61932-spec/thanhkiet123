@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Giới Thiệu Bản Thân</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #030303;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            background: rgb(230, 226, 226);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        /* Style mới dành cho ảnh avatar cá nhân */
+        .avatar-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%; /* Bo tròn ảnh thành hình tròn */
+            object-fit: cover;  /* Giúp ảnh không bị méo khi co giãn */
+            border: 3px solid #007bff; /* Thêm viền xanh xung quanh ảnh cho nổi bật */
+            margin-bottom: 15px;
+        }
+        h1 {
+            margin: 10px 0 5px;
+            color: #333;
+        }
+        .title {
+            color: #007bff;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        p {
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- Đường dẫn /anh.jpg sẽ tự tìm đến thư mục src/main/resources/static/anh.jpg -->
+        <img class="avatar-img" src="/anh.jpg" alt="Avatar của tôi">
+        
+        <!-- Dữ liệu từ Java truyền vào -->
+        <h1 th:text="${name}">Nguyễn Thanh Kiệt</h1>
+        <div class="title" th:text="${role}">Sinh Viên</div>
+        <p th:text="${bio}">Đẹp trai , hong dì là hong thể.</p>
+    </div>
+
+</body>
+</html>      
